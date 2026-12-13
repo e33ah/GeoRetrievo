@@ -18,6 +18,7 @@ RUN dotnet publish GeoRetrievo.Proxy/GeoRetrievo.Proxy.csproj -c Release -o /out
 FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
 WORKDIR /app
 RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=publish /out .

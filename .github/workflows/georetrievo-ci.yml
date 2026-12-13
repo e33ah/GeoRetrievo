@@ -38,8 +38,12 @@ jobs:
         with:
           dotnet-version: '11.0.x'
 
+      - name: 'Setup: unzip'
+        shell: pwsh
+        run: choco install unzip --yes --no-progress
+
       - name: 'Setup: Trivy'
-        uses: aquasecurity/setup-trivy@v0.2.6
+        uses: aquasecurity/setup-trivy@v0.3.1
         with:
           path: ./.trivy
 
@@ -82,7 +86,7 @@ jobs:
           dotnet-version: '11.0.x'
 
       - name: 'Setup: Trivy'
-        uses: aquasecurity/setup-trivy@v0.2.6
+        uses: aquasecurity/setup-trivy@v0.3.1
 
       - name: 'Run: BuildAPIImage'
         run: bash ./build.sh BuildAPIImage --skip BuildSolution ExecuteUnitTests
